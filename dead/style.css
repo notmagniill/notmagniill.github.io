@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+body {
+    background-color: black;
+    background-image: none;
+}
+
+#learn:link, #learn:visited, #learn:active {
+    background-color: black;
+    font-size: 0.9rem;
+    color: grey;
+    text-decoration: none;
+}
+
+#learn:hover {
+    background-color: white;
+    color: black;
+}
+
+#title {
+    background-color: transparent;
+}
+
+#backhome:link, #backhome:visited, #backhome:active {
+    background-color: transparent;
+    color: grey;
+    text-decoration: none;
+}
+
+#backhome:hover {
+    background-color: white;
+    color: black;
+}
+
+h3, p {
+    background-color: transparent;
+}

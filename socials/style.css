@@ -1,0 +1,42 @@
+.icons {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.icons img {
+    width: 100%;
+}
+
+.icons a:link img,
+.icons a:visited img,
+.icons a:active img {
+    filter: invert(0);
+}
+
+.icons a:hover {
+    background-color: white;
+}
+
+.icons a:hover img {
+    filter: invert(1);
+}
+
+.icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    line-height: 0;
+}
+
+@media (max-width: 600px) {
+    .icons {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+}

@@ -1,0 +1,17 @@
+@media (max-width: 640px) {
+    .center {
+        padding: 3.5rem 1.25rem 3.5rem;
+        box-sizing: border-box;
+    }
+
+    .center p,
+    .center sup {
+        max-width: 34ch;
+        line-height: 1.5;
+    }
+
+    .center img {
+        max-width: 11rem;
+        height: auto;
+    }
+}
