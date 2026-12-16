@@ -54,7 +54,7 @@ body {
 }
 
 #backhome {
-    position: absolute;
+    position: fixed;
     left: 1rem;
     top: 1rem;
 }
@@ -77,8 +77,18 @@ body {
     transform: translateX(-50%);
     max-width: calc(100% - 2rem);
     white-space: nowrap;
-    color: grey;
+    text-decoration: none;
     font-size: 0.8rem;
+}
+
+#footer:link, #footer:visited, #footer:active {
+    background-color: rgba(22, 22, 23, 0.9);
+    color: grey;
+}
+
+#footer:hover {
+    background-color: white;
+    color: black;
 }
 
 #IMPORTANT {
