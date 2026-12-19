@@ -44,8 +44,19 @@ body {
     color: black;
 }
 
+a:link, a:visited, a:active {
+    background-color: rgba(22, 22, 23, 0.9);
+    color: grey;
+    text-decoration: none;
+}
+
+a:hover {
+    background-color: white;
+    color: black;
+}
+
 #title {
-    position: absolute;
+    position: fixed;
     left: 50%;
     transform: translateX(-50%);
     top: 1rem;

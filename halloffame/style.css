@@ -1,0 +1,161 @@
+:root {
+    --heart-size: 28px;
+    --heart-sheet-width: 168px;
+    --heart-travel: -140px;
+    --heart-steps: 5;
+}
+
+.card-list {
+    background-color: rgba(22, 22, 23, 0.9);
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1em;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 1.25rem;
+    margin: 0 auto 0.5rem;
+    box-sizing: border-box;
+}
+
+.name-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem;
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: "JetBrains Mono", monospace;
+}
+
+.name-card:link,
+.name-card:visited,
+.name-card:active {
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.name-card:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.name-card-thumb {
+    width: 6.5rem;
+    height: 6.5rem;
+    flex-shrink: 0;
+    position: relative;
+    overflow: visible;
+}
+
+.name-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.name-card-label {
+    max-width: 100%;
+    font-size: 0.9rem;
+    text-align: center;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+.heart {
+    position: absolute;
+    width: var(--heart-size);
+    height: var(--heart-size);
+    background-image: url("../assets/images/halloffame/anims/heart.png");
+    background-repeat: no-repeat;
+    background-size: var(--heart-sheet-width) var(--heart-size);
+    background-position: 0 0;
+    opacity: 1;
+    image-rendering: pixelated;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.heart-tl {
+    top: -0.45rem;
+    left: -0.45rem;
+    --heart-scale: 0.85;
+    --heart-origin: top left;
+    transform: scale(var(--heart-scale));
+    transform-origin: var(--heart-origin);
+}
+
+.heart-br {
+    right: -0.55rem;
+    bottom: -0.55rem;
+    --heart-scale: 1.35;
+    --heart-origin: bottom right;
+    transform: scale(var(--heart-scale));
+    transform-origin: var(--heart-origin);
+}
+
+.name-card.is-entering .heart {
+    animation: sprite-in 0.6s steps(var(--heart-steps)) 1 forwards;
+}
+
+.name-card.is-leaving .heart {
+    animation: sprite-out 0.6s steps(var(--heart-steps)) 1 forwards;
+}
+
+@keyframes sprite-in {
+    from { background-position: 0 0; }
+    to { background-position: var(--heart-travel) 0; }
+}
+
+@keyframes sprite-out {
+    from { background-position: var(--heart-travel) 0; }
+    to { background-position: 0 0; }
+}
+
+body:not(.love-unlocked) .heart {
+    display: none;
+}
+
+body.love-unlocked .heart {
+    display: block;
+}
+
+body.love-unlocked.is-mobile-revealed .name-card .heart {
+    animation: sprite-in 0.6s steps(var(--heart-steps)) 1 forwards;
+}
+
+#lj .name-card-thumb {
+    background-image: url("../assets/images/halloffame/itsljcool/normal.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#lj:hover .name-card-thumb,
+#lj:focus-visible .name-card-thumb {
+    background-image: url("../assets/images/halloffame/itsljcool/eyes.png");
+}
+
+@media (max-width: 640px) {
+    .center {
+        padding: 3.5rem 1.25rem 3.5rem;
+        box-sizing: border-box;
+    }
+
+    .center p,
+    .center sup {
+        max-width: 34ch;
+        line-height: 1.5;
+    }
+
+    .center img {
+        max-width: 11rem;
+        height: auto;
+    }
+}
